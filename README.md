@@ -93,3 +93,62 @@ Outputs/run_<timestamp>/
   because they contain sensitive participant data.
 - The Pillow version in `requirements.txt` — version changes can subtly
   alter the visual output.
+
+
+## Generating final PDF reports
+
+Once `ancestry_plot.py` has generated the per-sample PNG images, use
+`create-pdfs-cluster.py` to insert each image into the report PDF template,
+producing one final PDF per participant.
+
+### Requirements
+
+Same as above — make sure dependencies are installed:
+
+```bash
+pip install -r requirements.txt
+```
+
+You'll also need the two report template PDFs, already included in
+`resources/`:
+- `Clean_March26_ReporteAscendencia_LARGE-PD-1.pdf` (cover page)
+- `Clean_March26_ReporteAscendencia_LARGE-PD-2.pdf` (results page)
+
+### Usage
+
+```bash
+python scripts/create-pdfs-cluster.py \
+    --outputs-dir PATH_TO_YOUR_PNG_IMAGES \
+    --pdfs-dir PATH_WHERE_PDFS_WILL_BE_SAVED \
+    --page1 resources/Clean_March26_ReporteAscendencia_LARGE-PD-1.pdf \
+    --page2 resources/Clean_March26_ReporteAscendencia_LARGE-PD-2.pdf
+```
+
+`--outputs-dir` and `--pdfs-dir` depend on where you saved your own
+files — replace them with your actual paths.
+
+### Arguments
+
+| Argument | Required | Default | Description |
+|---|:---:|---|---|
+| `--outputs-dir` | Yes | — | Folder containing the PNG images from `ancestry_plot.py`, grouped by population subfolder |
+| `--pdfs-dir` | Yes | — | Folder where the generated PDFs will be saved |
+| `--page1` | Yes | — | Path to the cover page PDF template |
+| `--page2` | Yes | — | Path to the results page PDF template (where the ancestry image is overlaid) |
+| `--x`, `--y` | No | 360, 287 | Position where the image is placed on the page |
+| `--width`, `--height` | No | 190, 200 | Size of the inserted image |
+| `--limit` | No | — | Process only the first N images (useful for testing) |
+
+### Output
+PDFs_Finales/<ANC>/<IID>.pdf
+ 
+One PDF per participant, combining the cover page and the results page
+with their ancestry plot inserted.
+
+### Common errors
+
+| Error | Likely cause |
+|---|---|
+| `FileNotFoundError` | One of the paths is misspelled or the file/folder doesn't exist |
+| No output printing, seems stuck | Large number of images — it's still processing, wait |
+| `PdfReadError` | One of the template PDFs is corrupted or not a valid PDF |
