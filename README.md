@@ -91,7 +91,7 @@ Outputs/run_<timestamp>/
 
 - `data/` and `Outputs/` are excluded from version control (`.gitignore`)
   because they contain sensitive participant data.
-- The Pillow version in `requirements.txt` — version changes can subtly
+- The Pillow version in `requirements.txt`, version changes can subtly
   alter the visual output.
 
 
@@ -140,7 +140,7 @@ files — replace them with your actual paths.
 | `--limit` | No | — | Process only the first N images (useful for testing) |
 
 ### Output
-PDFs_Finales/<ANC>/<IID>.pdf
+`PDFs_Finales/<ANC>/<IID>.pdf`
  
 One PDF per participant, combining the cover page and the results page
 with their ancestry plot inserted.
@@ -150,5 +150,5 @@ with their ancestry plot inserted.
 | Error | Likely cause |
 |---|---|
 | `FileNotFoundError` | One of the paths is misspelled or the file/folder doesn't exist |
-| No output printing, seems stuck | Large number of images — it's still processing, wait |
+| No output printing, seems stuck | Large number of images, it's still processing, wait |
 | `PdfReadError` | One of the template PDFs is corrupted or not a valid PDF |
