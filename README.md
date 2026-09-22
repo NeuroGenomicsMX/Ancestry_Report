@@ -103,7 +103,7 @@ producing one final PDF per participant.
 
 ### Requirements
 
-Same as above — make sure dependencies are installed:
+Same as above, make sure dependencies are installed:
 
 ```bash
 pip install -r requirements.txt
