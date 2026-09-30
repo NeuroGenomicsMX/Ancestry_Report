@@ -16,7 +16,7 @@ def build_overlay(img_path, x, y, w, h):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Fusiona overlays de ancestria en el reporte PDF")
+    parser = argparse.ArgumentParser(description="Merges ancestry overlays into the report PDF")
     parser.add_argument("--outputs-dir", required=True)
     parser.add_argument("--pdfs-dir", required=True)
     parser.add_argument("--page1", required=True)
@@ -41,11 +41,11 @@ def main():
                 if filename.endswith(".png"):
                     png_files.append((pop, filename))
     png_files.sort()
-    print(f"Encontradas {len(png_files)} imagenes en {args.outputs_dir}")
+    print(f"Found {len(png_files)} images in {args.outputs_dir}")
 
     if args.limit is not None:
         png_files = png_files[:args.limit]
-        print(f"Procesando solo las primeras {len(png_files)} (modo prueba)")
+        print(f"Processing only the first {len(png_files)} (test mode)")
 
     for pop, filename in png_files:
         img_path = os.path.join(args.outputs_dir, pop, filename)
@@ -69,9 +69,9 @@ def main():
         with open(output_path, "wb") as out:
             writer.write(out)
 
-        print(f"Generado: {output_path}")
+        print(f"Generated: {output_path}")
 
-    print("Listo.")
+    print("Done.")
 
 
 if __name__ == "__main__":
